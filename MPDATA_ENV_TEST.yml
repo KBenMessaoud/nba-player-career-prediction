@@ -1,0 +1,14 @@
+name: MP_DATA_TEST_ENV
+channels:
+  - defaults
+dependencies:
+  - python
+  - flask
+  - jupyter
+  - matplotlib
+  - seaborn
+  - pandas
+  - numpy
+  - scikit-learn
+  - requests
+  - joblib

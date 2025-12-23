@@ -1,0 +1,211 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Arial-BoldMT;\f1\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red255\green255\blue255;\red109\green109\blue109;}
+{\*\expandedcolortbl;;\cssrgb\c50196\c50196\c50196;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}
+{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 \expnd0\expndtw0\kerning0
+1. Objectif du projet\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 L\'92objectif est de pr\'e9dire si un joueur NBA restera au moins 5 ans dans la ligue (
+\fs26 TARGET_5Yrs = 1
+\fs24 ) \'e0 partir des statistiques de sa saison rookie.\
+Le travail comprend :\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls1\ilvl0\cf0 \kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+l\'92exploration et la pr\'e9paration des donn\'e9es,\
+\ls1\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+l\'92entra\'eenement et la comparaison de plusieurs mod\'e8les de classification,\
+\ls1\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+la s\'e9lection du mod\'e8le maximisant le recall de la classe 1,\
+\ls1\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+la sauvegarde du mod\'e8le final (SVC RBF),\
+\ls1\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+la mise \'e0 disposition d\'92une API permettant d\'92utiliser ce mod\'e8le.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 Le recall de la classe 1 est la m\'e9trique prioritaire car rater un joueur qui r\'e9ussit r\'e9ellement (faux n\'e9gatif) est le cas le plus co\'fbteux d\'92un point de vue m\'e9tier.\
+\pard\pardeftab720\partightenfactor0
+\cf2 \
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 2. Structure du projet\
+\pard\pardeftab720\partightenfactor0
+
+\f1\b0\fs26 \cf0 \
+Test_MP_DATA/\
+\uc0\u9500 \u9472 \u9472  README.md\
+\uc0\u9500 \u9472 \u9472  MPDATA_ENV_TEST.yml\
+\uc0\u9474 \
+\uc0\u9500 \u9472 \u9472  notebook/\
+\uc0\u9474    \u9492 \u9472 \u9472  MPDATA_test_notebook_SSAOUD-KARIM.ipynb\
+\pard\pardeftab720\partightenfactor0
+\cf0       \uc0\u9492 \u9472 \u9472  nba_logreg.csv\
+\pard\pardeftab720\partightenfactor0
+\cf0 \uc0\u9474 \
+\uc0\u9500 \u9472 \u9472  Model/\
+\uc0\u9474    \u9500 \u9472 \u9472  model_svc_rbf.pkl\
+\uc0\u9474    \u9492 \u9472 \u9472  scaler.pkl\
+\uc0\u9474 \
+\uc0\u9500 \u9472 \u9472  API/\
+\uc0\u9474    \u9500 \u9472 \u9472  API_REST_FLASK.py\
+\uc0\u9474    \
+\uc0\u9474 \
+\uc0\u9492 \u9472 \u9472  docs/\
+    \uc0\u9492 \u9472 \u9472  test_junior_ds1.pdf\
+    \uc0\u9492 \u9472 \u9472  Documentation de l\'92API REST.pdf\
+\pard\pardeftab720\partightenfactor0
+
+\fs24 \cf2 \
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 3. Installation\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\fs28 \cf0 Installation avec Anaconda (recommand\'e9e)\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 Un fichier d\'92environnement pr\'eat \'e0 l\'92emploi est fourni : 
+\f0\b MPDATA_ENV_TEST.yml
+\f1\b0 .\uc0\u8232 Il permet de recr\'e9er automatiquement l\'92environnement utilis\'e9 lors du d\'e9veloppement.
+\fs26 \
+\pard\pardeftab720\partightenfactor0
+\cf0 conda env create -f MPDATA_ENV_TEST.yml\
+conda activate mpdata_env\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\fs24 \cf0 Cette m\'e9thode garantit que toutes les d\'e9pendances seront install\'e9es avec les versions correctes.
+\fs26 \
+\pard\pardeftab720\partightenfactor0
+
+\fs24 \cf2 \
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 4. Mod\'e8le retenu\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 Le mod\'e8le final s\'e9lectionn\'e9 est :
+\fs26 \
+\pard\pardeftab720\partightenfactor0
+\cf0 SVC(kernel="rbf", C=2)\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\fs24 \cf0 Il obtient le meilleur recall moyen sur la classe 1 lors des validations crois\'e9es.\uc0\u8232 Les fichiers du mod\'e8le (
+\fs26 model_svc_rbf.pkl
+\fs24 ) et du scaler (
+\fs26 scaler.pkl
+\fs24 ) se trouvent dans le dossier 
+\fs26 Model/
+\fs24 .\
+\pard\pardeftab720\partightenfactor0
+\cf2 \
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 5. Lancement de l\'92API\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 Depuis la racine du projet :\
+\pard\pardeftab720\partightenfactor0
+
+\fs26 \cf0 \
+python API/API_REST_FLASK.py\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\fs24 \cf0 L\'92API charge automatiquement le scaler et le mod\'e8le, puis expose un endpoint permettant de r\'e9aliser une pr\'e9diction \'e0 partir des statistiques d\'92un joueur.\
+\pard\pardeftab720\partightenfactor0
+\cf2 \
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 6. Notebook d\'92analyse\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 Le notebook complet contenant :\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls2\ilvl0\cf0 \kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+l\'92EDA,\
+\ls2\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+les tests de mod\'e8les,\
+\ls2\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+la comparaison des m\'e9triques,\
+\ls2\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+la justification du choix du mod\'e8le final,\
+\ls2\ilvl0\kerning1\expnd0\expndtw0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+la sauvegarde du mod\'e8le\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 se trouve dans : N
+\fs26 otebook/MPDATA_test_notebook_BENMESSAOUD-KARIM.ipynb\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 67. Tester l\'92API (Postman)\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 L\'92API expose deux endpoints :\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f0\b\fs28 \cf0 1) Endpoint de sant\'e9\
+\pard\pardeftab720\partightenfactor0
+
+\f1\b0\fs26 \cf0 \
+GET http://localhost:5001/health\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\fs24 \cf0 R\'e9ponse :
+\fs26 \
+\pard\pardeftab720\partightenfactor0
+\cf0 \{\
+  "status": "ok",\
+  "message": "NBA model API is running"\
+\}\
+\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f0\b\fs28 \cf0 2) Endpoint de pr\'e9diction\
+\pard\pardeftab720\partightenfactor0
+
+\f1\b0\fs26 \cf0 \
+POST http://localhost:5001/predict\
+Content-Type: application/json\
+\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f0\b\fs28 \cf0 Exemple de JSON \'e0 envoyer (copier/coller dans Postman)\
+\pard\pardeftab720\partightenfactor0
+
+\f1\b0\fs26 \cf0 \
+\{\
+  "GP": 50,\
+  "MIN": 30,\
+  "PTS": 12.3,\
+  "FGM": 5.1,\
+  "FGA": 10.2,\
+  "FG%": 48.5,\
+  "3P Made": 1.2,\
+  "3PA": 3.5,\
+  "3P%": 34.0,\
+  "FTM": 1.8,\
+  "FTA": 2.1,\
+  "FT%": 82.0,\
+  "OREB": 1.1,\
+  "DREB": 3.5,\
+  "REB": 4.6,\
+  "AST": 2.1,\
+  "STL": 0.8,\
+  "BLK": 0.4,\
+  "TOV": 1.7\
+\}\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f0\b\fs28 \cf0 R\'e9ponse attendue :\
+\pard\pardeftab720\partightenfactor0
+
+\f1\b0\fs26 \cf0 \
+\{\
+  "prediction": 1,\
+  "meaning": "Player will last >= 5 years"\
+\}\
+}
