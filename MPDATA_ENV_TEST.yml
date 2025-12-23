@@ -1,4 +1,4 @@
-name: MP_DATA_TEST_ENV
+name: _ENV
 channels:
   - defaults
 dependencies:
